@@ -7,62 +7,57 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Be Vietnam Pro", system-ui, sans-serif;
-    background: #17224d; color: #fff; min-height: 100vh;
-    padding: 28px 14px 80px; display: flex; justify-content: center; align-items: flex-start;
-  }
-  main { width: 100%; max-width: 540px; }
-  .school { font-size: 13px; color: #b9c6f5; margin-bottom: 6px; }
-  h1 { font-size: 27px; font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
-  .subtitle { font-size: 14px; line-height: 1.55; color: #d5ddfa; margin-bottom: 22px; }
-  .paper {
-    background: #fffdf7; color: #1d2b5c; border-radius: 6px 6px 18px 18px;
-    padding: 24px 16px 18px; position: relative; box-shadow: 0 18px 40px rgba(5,10,35,.45);
-  }
-  .paper::before {
-    content: ""; position: absolute; top: -10px; left: 50%; width: 92px; height: 24px;
-    transform: translateX(-50%) rotate(-2deg); background: rgba(255,214,90,.88);
-  }
+  body { font-family: "Be Vietnam Pro", system-ui, sans-serif; color: #172554; min-height: 100vh;
+    padding: 24px 16px 84px; display: flex; justify-content: center; align-items: flex-start;
+    background-color: #f4f8ff;
+    background-image: linear-gradient(#dbe7fb 1px, transparent 1px), linear-gradient(90deg, #dbe7fb 1px, transparent 1px);
+    background-size: 24px 24px; }
+  main { width: 100%; max-width: 520px; }
+  header { text-align: center; margin-bottom: 20px; }
+  .logo { width: 116px; height: 116px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 6px 18px rgba(23,37,84,.25); }
+  h1 { font: 400 36px/1.3 "Patrick Hand", cursive; margin-top: 10px; }
+  .subtitle { font-size: 14px; line-height: 1.55; color: #475581; }
+  .topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .topics button { padding: 12px 4px; font: 18px "Patrick Hand", cursive; color: #172554; background: #fff0a8; border-radius: 3px; box-shadow: 0 3px 8px rgba(23,37,84,.16); transform: rotate(-2deg); }
+  .topics button:nth-child(2) { background: #ffd3e0; transform: rotate(1.5deg); }
+  .topics button:nth-child(3) { background: #c9f0d6; transform: rotate(-1deg); }
+  .topics button:nth-child(4) { background: #cfe2ff; transform: rotate(2deg); }
+  .paper { background: #fff; border: 2px solid #172554; border-radius: 18px; padding: 18px 16px; box-shadow: 6px 6px 0 #172554; }
   label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-  textarea, input[type=text] {
-    width: 100%; border: 1.5px solid #c9d3ee; border-radius: 10px;
-    color: #1d2b5c; background-color: #fff; outline: none;
-  }
-  textarea:focus, input[type=text]:focus { border-color: #3454d1; box-shadow: 0 0 0 3px rgba(52,84,209,.18); }
-  textarea {
-    min-height: 240px; resize: vertical; padding: 0 12px;
-    font: 19px/32px "Patrick Hand", cursive;
-    background-image: repeating-linear-gradient(transparent 0 31px, #d6e0f7 31px 32px);
-    background-attachment: local;
-  }
-  input[type=text] { font: 16px "Be Vietnam Pro", sans-serif; padding: 12px; }
-  .hint { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #63709b; margin: 7px 0 18px; }
+  textarea, input[type=text] { width: 100%; border: 1.5px solid #c4d3f0; border-radius: 10px; background: #fff; color: #172554; outline: none; }
+  textarea { min-height: 224px; resize: vertical; padding: 0 12px; font: 19px/32px "Patrick Hand", cursive;
+    background-image: repeating-linear-gradient(transparent 0 31px, #dbe5fa 31px 32px); background-attachment: local; }
+  input[type=text] { padding: 12px; font: 16px "Be Vietnam Pro", sans-serif; }
+  textarea:focus, input[type=text]:focus { border-color: #2f4fd0; box-shadow: 0 0 0 3px rgba(47,79,208,.18); }
+  .hint { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #5d6a94; margin: 7px 0 16px; }
   .hint span:last-child { white-space: nowrap; }
   .warn { color: #c2410c; font-weight: 600; }
   .hp { display: none !important; }
-  button {
-    width: 100%; padding: 15px; border: 0; border-radius: 12px; cursor: pointer;
-    background: #3454d1; color: #fff; font: 800 16px "Be Vietnam Pro", sans-serif;
-  }
-  button:focus-visible { outline: 3px solid #ffd65a; outline-offset: 2px; }
-  button:disabled { opacity: .55; cursor: not-allowed; }
-  .alert { display: none; margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 14px; line-height: 1.5; }
+  button { border: 0; cursor: pointer; }
+  #submitBtn, #musicBtn { background: #172554; color: #fff; border-radius: 12px; font-weight: 800; font-family: "Be Vietnam Pro", sans-serif; }
+  #submitBtn { width: 100%; padding: 15px; font-size: 16px; margin-top: 18px; }
+  button:focus-visible { outline: 3px solid #f2b63c; outline-offset: 2px; }
+  button:disabled { opacity: .55; }
+  .rule, .footer { text-align: center; font-size: 12px; color: #5d6a94; margin-top: 10px; }
+  .footer { margin-top: 20px; }
+  .alert { display: none; margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 14px; }
   .alert.ok { display: block; background: #dcf7e9; color: #11603d; }
   .alert.err { display: block; background: #fde5e5; color: #9f1d1d; }
-  .footer { margin-top: 18px; text-align: center; font-size: 12px; color: #b9c6f5; }
-  .logo { display: block; width: 88px; height: 88px; object-fit: contain; margin: 0 auto 14px; }
-  #submitBtn { margin-top: 18px; }
-  .rule { margin-top: 8px; text-align: center; font-size: 12px; color: #63709b; }
 </style>
 </head>
 <body>
 <main>
-  <img src="logo.png" alt="Logo Tân Bình CFS" class="logo" onerror="this.remove()">
-  <p class="school">THPT Tân Bình, Bình Dương</p>
-  <h1>Gửi Confession Ẩn Danh</h1>
-  <p class="subtitle">Chia sẻ câu chuyện của bạn. Bài gửi sẽ được Admin duyệt trước khi đăng.</p>
-
+  <header>
+    <img src="logo.png" alt="Logo Tân Bình CFS" class="logo" onerror="this.remove()">
+    <h1>Có gì muốn kể không?</h1>
+    <p class="subtitle">Confession ẩn danh THPT Tân Bình, Bình Dương.<br>Bài gửi được Admin duyệt trước khi đăng.</p>
+  </header>
+  <div class="topics">
+    <button type="button" data-t="Gửi crush">Crush</button>
+    <button type="button" data-t="Tâm sự">Tâm sự</button>
+    <button type="button" data-t="Hỏi đáp">Hỏi đáp</button>
+    <button type="button" data-t="Tìm đồ">Tìm đồ</button>
+  </div>
   <form id="cfsForm" class="paper" novalidate>
     <input type="text" name="website" id="website" class="hp" autocomplete="off" tabindex="-1">
 
@@ -135,7 +130,7 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const content = contentEl.value.trim();
-    if (content.length < 10) return showStatus('❌ Nội dung cần tối thiểu 10 ký tự.', false);
+    if (content.replace(/^\[[^\]]*\]\s*/, '').length < 10) return showStatus('❌ Nội dung cần tối thiểu 10 ký tự.', false);
 
     const remain = COOLDOWN_MS - (Date.now() - Number(localStorage.getItem(LAST_SENT_KEY) || 0));
     if (remain > 0) return showStatus(`❌ Bạn vừa gửi rồi, vui lòng đợi thêm ${Math.ceil(remain / 1000)} giây nhé.`, false);
@@ -185,6 +180,15 @@
   musicBtn.addEventListener('click', () => {
     bgm.paused ? bgm.play().catch(() => {}) : bgm.pause();
   });
+</script>
+<script>
+  document.querySelectorAll('.topics button').forEach((b) => b.addEventListener('click', () => {
+    const t = document.getElementById('content');
+    const text = t.value.replace(/^\[(Gửi crush|Tâm sự|Hỏi đáp|Tìm đồ)\] /, '');
+    t.value = `[${b.dataset.t}] ${text}`.slice(0, 1500);
+    t.dispatchEvent(new Event('input'));
+    t.focus();
+  }));
 </script>
 </body>
 </html>
