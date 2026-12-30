@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tân Bình CFS — THPT Tân Bình, Bình Dương</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-border: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --danger: #f87171;
+      --success: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #cbd5e1;
+    }
+    .field { margin-bottom: 16px; }
+    select, input[type="text"], textarea {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 14px;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color .15s ease;
+    }
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .counter {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    .checkbox-row {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+    .hp { display: none; }
+    button {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .15s ease, transform .1s ease;
+      margin-top: 6px;
+    }
+    button:hover { opacity: 0.94; }
+    button:active { transform: scale(0.99); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .alert {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      display: none;
+    }
+    .alert.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--success);
+    }
+    .alert.err {
+      display: block;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: var(--danger);
+    }
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">THPT Tân Bình • Bình Dương</span>
+    <h1>Gửi Confession Ẩn Danh</h1>
+    <p class="subtitle">Tất cả bài gửi sẽ được Admin kiểm duyệt trước khi đăng để giữ cộng đồng văn minh.</p>
+
+    <form id="cfsForm">
+      <!-- Honeypot chống spam bot -->
+      <input type="text" name="website" id="website" class="hp" autocomplete="off" tabindex="-1" />
+
+      <div class="field">
+        <label for="tag">Chủ đề / Tag</label>
+        <select id="tag" name="tag" required>
+          <option value="Tâm sự">Tâm sự</option>
+          <option value="Crush / Tình cảm">Crush / Tình cảm</option>
+          <option value="Học tập / Thi cử">Học tập / Thi cử</option>
+          <option value="Góc nhìn">Góc nhìn / Tranh luận</option>
+          <option value="Kỷ niệm trường">Kỷ niệm trường</option>
+          <option value="Hỏi đáp">Hỏi đáp</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="content">Nội dung Confession</label>
+        <textarea id="content" name="content" minlength="10" maxlength="1500"
+          placeholder="Viết điều bạn muốn chia sẻ (tối thiểu 10 ký tự)..." required></textarea>
+        <div class="counter">
+          <span>Không nêu tên riêng/SĐT gây ảnh hưởng người khác</span>
+          <span id="charCount">0 / 1500</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="nickname">Xưng danh (không bắt buộc)</label>
+        <input type="text" id="nickname" name="nickname" maxlength="60"
+          placeholder="Để trống nếu muốn ẩn danh hoàn toàn" />
+      </div>
+
+      <div class="field">
+        <label class="checkbox-row">
+          <input type="checkbox" id="agreed" required />
+          <span>Mình cam kết nội dung không toxic, không công kích cá nhân và tuân thủ quy tắc cộng đồng của CFS.</span>
+        </label>
+      </div>
+
+      <button type="submit" id="submitBtn">Gửi về hộp thư Admin</button>
+    </form>
+
+    <div id="statusBox" class="alert"></div>
+    <p class="footer">Dữ liệu được lưu riêng tư trong hệ thống duyệt của Admin.</p>
+  </main>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbw-7jgSafzqEbpS7wIFm7MN3-gEzwUczEblBxbtphNYneaae_AqEk9wRo0QGLoWhhYC/exec';
+    const COOLDOWN_MS = 30 * 1000;
+
+    const form = document.getElementById('cfsForm');
+    const contentEl = document.getElementById('content');
+    const charCountEl = document.getElementById('charCount');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusBox = document.getElementById('statusBox');
+
+    contentEl.addEventListener('input', () => {
+      charCountEl.textContent = `${contentEl.value.length} / 1500`;
+    });
+
+    function showStatus(msg, isOk) {
+      statusBox.textContent = msg;
+      statusBox.className = 'alert ' + (isOk ? 'ok' : 'err');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const lastSent = Number(localStorage.getItem('tbc_cfs_last_sent') || 0);
+      const remain = COOLDOWN_MS - (Date.now() - lastSent);
+      if (remain > 0) {
+        showStatus(`Bạn vừa gửi rồi, vui lòng đợi thêm ${Math.ceil(remain / 1000)} giây nhé.`, false);
+        return;
+      }
+
+      const payload = {
+        tag: document.getElementById('tag').value,
+        content: contentEl.value.trim(),
+        nickname: document.getElementById('nickname').value.trim() || 'Ẩn danh',
+        agreed: document.getElementById('agreed').checked,
+        website: document.getElementById('website').value
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang gửi...';
+      statusBox.className = 'alert';
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+          localStorage.setItem('tbc_cfs_last_sent', String(Date.now()));
+          showStatus(`✅ Đã gửi thành công! Mã tham chiếu của bạn: ${data.id}`, true);
+          form.reset();
+          charCountEl.textContent = '0 / 1500';
+        } else {
+          showStatus('❌ ' + (data.error || 'Không thể gửi CFS lúc này.'), false);
+        }
+      } catch (err) {
+        showStatus('❌ Lỗi kết nối tới máy chủ. Vui lòng thử lại sau.', false);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Gửi về hộp thư Admin';
+      }
+    });
+  </script>
+</body>
+</html>
