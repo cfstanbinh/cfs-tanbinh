@@ -6,69 +6,113 @@
   <title>Tân Bình CFS — THPT Tân Bình, Bình Dương</title>
   <style>
     :root {
-      --bg: #0b1120;
+      --bg: #070b14;
       --card: #111827;
-      --card-border: #1f2937;
+      --card-2: #0f172a;
+      --border: #1f2937;
+      --border-focus: #38bdf8;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #6366f1;
-      --danger: #f87171;
-      --success: #34d399;
+      --ok: #34d399;
+      --err: #f87171;
+      --warn: #fbbf24;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(99, 102, 241, 0.25), transparent 65%),
+        radial-gradient(700px 360px at 85% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 14px;
+      padding: 22px 14px;
     }
     .container {
       width: 100%;
-      max-width: 560px;
-      background: rgba(17, 24, 39, 0.92);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
+      max-width: 640px;
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
       padding: 26px 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
     }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 4px 10px;
-      border-radius: 999px;
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
     }
-    h1 {
-      font-size: 24px;
-      line-height: 1.25;
-      margin-bottom: 6px;
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
     }
-    .subtitle {
-      font-size: 14px;
+    .meta-pill {
+      font-size: 12px;
       color: var(--muted);
-      margin-bottom: 22px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
+    h1 { font-size: 24px; line-height: 1.25; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+    .rules {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 12.8px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+    .rules b { color: #f8fafc; }
+    .field { margin-bottom: 16px; }
     label {
       display: block;
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 7px;
-      color: #cbd5e1;
+      color: #e2e8f0;
     }
-    .field { margin-bottom: 16px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card-2);
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .chip:hover, .chip.active {
+      border-color: var(--accent);
+      color: #fff;
+      background: rgba(56, 189, 248, 0.16);
+    }
     select, input[type="text"], textarea {
       width: 100%;
-      background: #0f172a;
+      background: var(--card-2);
       border: 1px solid #334155;
       border-radius: 12px;
       color: var(--text);
@@ -77,91 +121,150 @@
       outline: none;
       transition: border-color .15s ease;
     }
-    select:focus, input[type="text"]:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-    textarea {
-      min-height: 145px;
-      resize: vertical;
-      line-height: 1.5;
-    }
+    select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--border-focus); }
+    textarea { min-height: 155px; resize: vertical; line-height: 1.58; }
     .counter {
       display: flex;
       justify-content: space-between;
+      gap: 10px;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 5px;
+      margin-top: 6px;
     }
+    .counter .warn { color: var(--warn); font-weight: 600; }
+    .quick-nick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .nick-btn {
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      cursor: pointer;
+    }
+    .nick-btn:hover { border-color: var(--accent); color: #fff; }
     .checkbox-row {
       display: flex;
       gap: 9px;
       align-items: flex-start;
       font-size: 13px;
       color: #cbd5e1;
-      line-height: 1.45;
+      line-height: 1.48;
       cursor: pointer;
     }
-    .checkbox-row input {
-      margin-top: 3px;
-      accent-color: var(--accent);
-    }
+    .checkbox-row input { margin-top: 3px; accent-color: var(--accent); flex: 0 0 auto; }
     .hp { display: none; }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.5fr;
+      gap: 9px;
+      margin-top: 6px;
+    }
     button {
-      width: 100%;
-      padding: 13px 16px;
+      padding: 12px 14px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       transition: opacity .15s ease, transform .1s ease;
-      margin-top: 6px;
     }
-    button:hover { opacity: 0.94; }
+    .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+    }
+    button:hover { opacity: 0.95; }
     button:active { transform: scale(0.99); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .preview-box {
+      display: none;
+      margin-top: 16px;
+      padding: 15px;
+      background: #080d19;
+      border: 1px dashed #334155;
+      border-radius: 14px;
+    }
+    .preview-box.show { display: block; }
+    .preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .preview-text { white-space: pre-wrap; font-size: 13.5px; line-height: 1.6; color: #e2e8f0; }
     .alert {
       margin-top: 14px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       border-radius: 12px;
       font-size: 13.5px;
-      line-height: 1.45;
+      line-height: 1.52;
       display: none;
     }
     .alert.ok {
       display: block;
       background: rgba(52, 211, 153, 0.12);
       border: 1px solid rgba(52, 211, 153, 0.35);
-      color: var(--success);
+      color: var(--ok);
     }
     .alert.err {
       display: block;
       background: rgba(248, 113, 113, 0.12);
       border: 1px solid rgba(248, 113, 113, 0.35);
-      color: var(--danger);
+      color: var(--err);
+    }
+    .result-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .btn-mini {
+      padding: 7px 11px;
+      font-size: 12.5px;
+      border-radius: 9px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
     }
     .footer {
       margin-top: 18px;
       text-align: center;
       font-size: 12px;
       color: var(--muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 580px) {
+      .actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <span class="badge">THPT Tân Bình • Bình Dương</span>
-    <h1>Gửi Confession Ẩn Danh</h1>
-    <p class="subtitle">Tất cả bài gửi sẽ được Admin kiểm duyệt trước khi đăng để giữ cộng đồng văn minh.</p>
+    <div class="top-bar">
+      <span class="badge">THPT Tân Bình • Bình Dương</span>
+      <span id="draftStatus" class="meta-pill">Tự lưu nháp bật</span>
+    </div>
 
-    <form id="cfsForm">
+    <h1>Gửi Confession Ẩn Danh</h1>
+    <p class="subtitle">Bài gửi sẽ vào mục <b>Chờ duyệt</b> trên hệ thống Google Sheets của Admin trước khi đăng.</p>
+
+    <div class="rules">
+      <b>Lưu ý nhanh:</b> Không công kích cá nhân, không lộ SĐT/địa chỉ riêng, không spam. Mẹo: bấm <b>Ctrl/Cmd + Enter</b> để gửi nhanh.
+    </div>
+
+    <form id="cfsForm" novalidate>
       <!-- Honeypot chống spam bot -->
       <input type="text" name="website" id="website" class="hp" autocomplete="off" tabindex="-1" />
 
       <div class="field">
         <label for="tag">Chủ đề / Tag</label>
+        <div class="chips" id="tagChips">
+          <button type="button" class="chip active" data-tag="Tâm sự">Tâm sự</button>
+          <button type="button" class="chip" data-tag="Crush / Tình cảm">Crush / Tình cảm</button>
+          <button type="button" class="chip" data-tag="Học tập / Thi cử">Học tập / Thi cử</button>
+          <button type="button" class="chip" data-tag="Góc nhìn">Góc nhìn</button>
+          <button type="button" class="chip" data-tag="Kỷ niệm trường">Kỷ niệm trường</button>
+          <button type="button" class="chip" data-tag="Hỏi đáp">Hỏi đáp</button>
+        </div>
         <select id="tag" name="tag" required>
           <option value="Tâm sự">Tâm sự</option>
           <option value="Crush / Tình cảm">Crush / Tình cảm</option>
@@ -177,7 +280,7 @@
         <textarea id="content" name="content" minlength="10" maxlength="1500"
           placeholder="Viết điều bạn muốn chia sẻ (tối thiểu 10 ký tự)..." required></textarea>
         <div class="counter">
-          <span>Không nêu tên riêng/SĐT gây ảnh hưởng người khác</span>
+          <span id="safetyHint">Tối thiểu 10 ký tự • Tránh nêu tên riêng gây tranh cãi</span>
           <span id="charCount">0 / 1500</span>
         </div>
       </div>
@@ -186,6 +289,13 @@
         <label for="nickname">Xưng danh (không bắt buộc)</label>
         <input type="text" id="nickname" name="nickname" maxlength="60"
           placeholder="Để trống nếu muốn ẩn danh hoàn toàn" />
+        <div class="quick-nick">
+          <button type="button" class="nick-btn" data-nick="Ẩn danh">Ẩn danh</button>
+          <button type="button" class="nick-btn" data-nick="Một học sinh khối 10">Khối 10</button>
+          <button type="button" class="nick-btn" data-nick="Một học sinh khối 11">Khối 11</button>
+          <button type="button" class="nick-btn" data-nick="Một học sinh khối 12">Khối 12</button>
+          <button type="button" class="nick-btn" data-nick="Cựu học sinh">Cựu HS</button>
+        </div>
       </div>
 
       <div class="field">
@@ -195,47 +305,258 @@
         </label>
       </div>
 
-      <button type="submit" id="submitBtn">Gửi về hộp thư Admin</button>
+      <div class="actions">
+        <button type="button" id="previewBtn" class="btn-ghost">Xem trước</button>
+        <button type="button" id="clearBtn" class="btn-ghost">Xóa nháp</button>
+        <button type="submit" id="submitBtn" class="btn-primary">Gửi về hộp thư Admin</button>
+      </div>
     </form>
 
-    <div id="statusBox" class="alert"></div>
-    <p class="footer">Dữ liệu được lưu riêng tư trong hệ thống duyệt của Admin.</p>
+    <section id="previewBox" class="preview-box" aria-live="polite">
+      <div class="preview-head">
+        <span>XEM TRƯỚC CAPTION DỰ KIẾN</span>
+        <button type="button" class="btn-mini" id="copyPreviewBtn">Copy caption</button>
+      </div>
+      <div id="previewText" class="preview-text"></div>
+    </section>
+
+    <div id="statusBox" class="alert" role="status" aria-live="polite"></div>
+
+    <p class="footer">
+      Bản quyền cộng đồng THPT Tân Bình • Không lưu thông tin đăng nhập của người gửi.
+    </p>
   </main>
 
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbw-7jgSafzqEbpS7wIFm7MN3-gEzwUczEblBxbtphNYneaae_AqEk9wRo0QGLoWhhYC/exec';
     const COOLDOWN_MS = 30 * 1000;
+    const DRAFT_KEY = 'tbc_cfs_draft_v2';
+    const LAST_SENT_KEY = 'tbc_cfs_last_sent';
+    const LAST_HASH_KEY = 'tbc_cfs_last_hash';
 
     const form = document.getElementById('cfsForm');
+    const tagEl = document.getElementById('tag');
+    const tagChips = document.querySelectorAll('#tagChips .chip');
     const contentEl = document.getElementById('content');
+    const nicknameEl = document.getElementById('nickname');
+    const agreedEl = document.getElementById('agreed');
     const charCountEl = document.getElementById('charCount');
+    const safetyHintEl = document.getElementById('safetyHint');
+    const draftStatusEl = document.getElementById('draftStatus');
+    const previewBtn = document.getElementById('previewBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const previewBox = document.getElementById('previewBox');
+    const previewText = document.getElementById('previewText');
+    const copyPreviewBtn = document.getElementById('copyPreviewBtn');
     const submitBtn = document.getElementById('submitBtn');
     const statusBox = document.getElementById('statusBox');
 
-    contentEl.addEventListener('input', () => {
-      charCountEl.textContent = `${contentEl.value.length} / 1500`;
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return String(h >>> 0);
+    }
+
+    function syncChips() {
+      tagChips.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tag === tagEl.value);
+      });
+    }
+
+    function checkSafetyHints(text) {
+      const hasPhone = /(?:\+84|0)\d[\d\s.-]{7,10}\d/.test(text);
+      const hasLink = /https?:\/\/|www\./i.test(text);
+      if (hasPhone && hasLink) {
+        safetyHintEl.innerHTML = '<span class="warn">Phát hiện SĐT & liên kết — cân nhắc ẩn trước khi gửi</span>';
+      } else if (hasPhone) {
+        safetyHintEl.innerHTML = '<span class="warn">Cảnh báo: có vẻ chứa số điện thoại</span>';
+      } else if (hasLink) {
+        safetyHintEl.innerHTML = '<span class="warn">Cảnh báo: có vẻ chứa đường dẫn</span>';
+      } else {
+        safetyHintEl.textContent = 'Tối thiểu 10 ký tự • Tránh nêu tên riêng gây tranh cãi';
+      }
+    }
+
+    function updateUI() {
+      const len = contentEl.value.length;
+      charCountEl.textContent = `${len} / 1500`;
+      charCountEl.className = len >= 1400 ? 'warn' : '';
+      syncChips();
+      checkSafetyHints(contentEl.value);
+    }
+
+    function saveDraft() {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        tag: tagEl.value,
+        content: contentEl.value,
+        nickname: nicknameEl.value
+      }));
+      draftStatusEl.textContent = 'Đã lưu nháp';
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.tag) tagEl.value = d.tag;
+        if (typeof d.content === 'string') contentEl.value = d.content;
+        if (typeof d.nickname === 'string') nicknameEl.value = d.nickname;
+        updateUI();
+        if (contentEl.value) draftStatusEl.textContent = 'Đã khôi phục nháp';
+      } catch (_) {}
+    }
+
+    function buildCaption() {
+      const nick = nicknameEl.value.trim() || 'Ẩn danh';
+      const body = contentEl.value.trim() || '(Chưa nhập nội dung)';
+      return `#TBC_CFS? | [${tagEl.value}]\n\n${body}\n\n— ${nick}\n#THPTTanBinh #TanBinhCFS`;
+    }
+
+    function showError(msg) {
+      statusBox.className = 'alert err';
+      statusBox.innerHTML = `❌ ${escapeHtml(msg)}`;
+    }
+
+    function showSuccess(id, msg) {
+      statusBox.className = 'alert ok';
+      statusBox.innerHTML = `
+        <div>✅ ${escapeHtml(msg || 'Đã gửi thành công!')} Mã tham chiếu: <b>${escapeHtml(id)}</b></div>
+        <div class="result-actions">
+          <button type="button" class="btn-mini" id="copyIdBtn">Sao chép mã</button>
+          <button type="button" class="btn-mini" id="newCfsBtn">Viết bài mới</button>
+        </div>
+      `;
+      document.getElementById('copyIdBtn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(id); } catch (_) {}
+        draftStatusEl.textContent = 'Đã copy ' + id;
+      });
+      document.getElementById('newCfsBtn').addEventListener('click', () => {
+        statusBox.className = 'alert';
+        statusBox.innerHTML = '';
+        contentEl.focus();
+      });
+    }
+
+    tagChips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tagEl.value = btn.dataset.tag;
+        updateUI();
+        saveDraft();
+      });
     });
 
-    function showStatus(msg, isOk) {
-      statusBox.textContent = msg;
-      statusBox.className = 'alert ' + (isOk ? 'ok' : 'err');
+    document.querySelectorAll('.nick-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        nicknameEl.value = btn.dataset.nick;
+        saveDraft();
+      });
+    });
+
+    [tagEl, contentEl, nicknameEl].forEach((el) => {
+      el.addEventListener('input', () => {
+        updateUI();
+        saveDraft();
+      });
+    });
+
+    previewBtn.addEventListener('click', () => {
+      previewText.textContent = buildCaption();
+      previewBox.classList.toggle('show');
+    });
+
+    copyPreviewBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildCaption());
+        draftStatusEl.textContent = 'Đã copy caption';
+      } catch (_) {}
+    });
+
+    clearBtn.addEventListener('click', () => {
+      form.reset();
+      localStorage.removeItem(DRAFT_KEY);
+      previewBox.classList.remove('show');
+      statusBox.className = 'alert';
+      updateUI();
+      draftStatusEl.textContent = 'Đã xóa nháp';
+    });
+
+    contentEl.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        form.requestSubmit();
+      }
+    });
+
+    async function sendPayload(payload) {
+      if (window.google && window.google.script && window.google.script.run) {
+        return new Promise((resolve, reject) => {
+          window.google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject)
+            .submitCFS(payload);
+        });
+      }
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const lastSent = Number(localStorage.getItem('tbc_cfs_last_sent') || 0);
+      const content = contentEl.value.trim();
+      const tag = tagEl.value;
+      const nickname = nicknameEl.value.trim() || 'Ẩn danh';
+
+      if (content.length < 10) {
+        showError('Nội dung Confession cần tối thiểu 10 ký tự.');
+        contentEl.focus();
+        return;
+      }
+      if (!agreedEl.checked) {
+        showError('Bạn cần tích đồng ý quy tắc cộng đồng trước khi gửi.');
+        return;
+      }
+
+      const lastSent = Number(localStorage.getItem(LAST_SENT_KEY) || 0);
       const remain = COOLDOWN_MS - (Date.now() - lastSent);
       if (remain > 0) {
-        showStatus(`Bạn vừa gửi rồi, vui lòng đợi thêm ${Math.ceil(remain / 1000)} giây nhé.`, false);
+        showError(`Bạn vừa gửi rồi, vui lòng đợi thêm ${Math.ceil(remain / 1000)} giây nhé.`);
+        return;
+      }
+
+      const hash = simpleHash(`${tag}|${content.toLowerCase()}`);
+      if (localStorage.getItem(LAST_HASH_KEY) === hash) {
+        showError('Nội dung này trùng với bài bạn vừa gửi gần đây.');
         return;
       }
 
       const payload = {
-        tag: document.getElementById('tag').value,
-        content: contentEl.value.trim(),
-        nickname: document.getElementById('nickname').value.trim() || 'Ẩn danh',
-        agreed: document.getElementById('agreed').checked,
+        tag,
+        content,
+        nickname,
+        agreed: agreedEl.checked,
         website: document.getElementById('website').value
       };
 
@@ -244,28 +565,32 @@
       statusBox.className = 'alert';
 
       try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-
-        if (data.ok) {
-          localStorage.setItem('tbc_cfs_last_sent', String(Date.now()));
-          showStatus(`✅ Đã gửi thành công! Mã tham chiếu của bạn: ${data.id}`, true);
+        const data = await sendPayload(payload);
+        if (data && data.ok) {
+          localStorage.setItem(LAST_SENT_KEY, String(Date.now()));
+          localStorage.setItem(LAST_HASH_KEY, hash);
+          localStorage.removeItem(DRAFT_KEY);
+          showSuccess(data.id, data.message);
           form.reset();
-          charCountEl.textContent = '0 / 1500';
+          previewBox.classList.remove('show');
+          updateUI();
+          draftStatusEl.textContent = 'Đã gửi thành công';
         } else {
-          showStatus('❌ ' + (data.error || 'Không thể gửi CFS lúc này.'), false);
+          showError((data && data.error) || 'Không thể gửi CFS lúc này.');
         }
       } catch (err) {
-        showStatus('❌ Lỗi kết nối tới máy chủ. Vui lòng thử lại sau.', false);
+        const msg = err && err.name === 'AbortError'
+          ? 'Máy chủ phản hồi quá lâu (timeout). Vui lòng thử lại.'
+          : 'Lỗi kết nối tới máy chủ. Vui lòng kiểm tra lại quyền Web App (Anyone).';
+        showError(msg);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Gửi về hộp thư Admin';
       }
     });
+
+    loadDraft();
+    updateUI();
   </script>
 </body>
 </html>
