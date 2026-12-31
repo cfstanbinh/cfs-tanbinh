@@ -47,14 +47,30 @@
   .links a, .links button { padding: 12px 4px; border: 2px solid #172554; border-radius: 12px; background: #fff; color: #172554; font: 600 14px "Be Vietnam Pro", sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
   .rules { margin-top: 10px; padding: 14px 16px; background: #fff; border-radius: 12px; font-size: 13px; line-height: 1.7; }
   .rules ul { padding-left: 18px; }
+  .paper { border: 0; box-shadow: 0 10px 30px rgba(23,37,84,.12); }
+  #submitBtn { border-radius: 999px; background: linear-gradient(135deg, #2f4fd0, #172554); box-shadow: 0 6px 16px rgba(47,79,208,.3); }
+  .links { gap: 10px; margin-top: 18px; }
+  .links a, .links button { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; border-radius: 16px; padding: 12px 4px; font-size: 13px; box-shadow: 0 4px 14px rgba(23,37,84,.1); }
+  .links a::before, .links button::before { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; }
+  .links a::before { content: "🏫"; background: #dce8ff; }
+  #ruleBtn::before { content: "📒"; background: #fff0c2; }
+  #shareBtn::before { content: "🎒"; background: #d9f3e3; }
+  #musicBtn { border-radius: 999px; box-shadow: 0 4px 14px rgba(23,37,84,.3); }
+  .rules { margin: auto; width: min(360px, calc(100% - 32px)); max-height: 80vh; border: 0; border-radius: 20px; padding: 22px 20px; color: #172554; font-size: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .rules::backdrop { background: rgba(10,18,45,.6); }
+  .rules b { display: block; font-size: 17px; margin-bottom: 10px; }
+  .rules li { margin-bottom: 6px; }
+  .ok-btn { width: 100%; margin-top: 12px; padding: 13px; border-radius: 999px; background: #172554; color: #fff; font: 800 15px "Be Vietnam Pro", sans-serif; }
+  .paper { position: relative; padding-left: 34px; }
+  .paper::before { content: ""; display: block; position: absolute; top: 0; bottom: 0; left: 20px; width: 2px; height: auto; transform: none; background: #f4a3a3; }
 </style>
 </head>
 <body>
 <main>
   <header>
     <img src="logo.png" alt="Logo Tân Bình CFS" class="logo" onerror="this.remove()">
-    <h1>Có gì muốn kể không?</h1>
-    <p class="subtitle">Confession ẩn danh THPT Tân Bình, Bình Dương.<br>Bài gửi được Admin duyệt trước khi đăng.</p>
+    <h1>Hộp thư giờ ra chơi</h1>
+    <p class="subtitle">Có điều gì chưa dám nói? Cứ viết ra đây nhé.<br>THPT Tân Bình, Bình Dương • Admin đọc rồi mới đăng.</p>
   </header>
   <div class="topics">
     <button type="button" data-t="Gửi crush">Crush</button>
@@ -65,35 +81,36 @@
   <form id="cfsForm" class="paper" novalidate>
     <input type="text" name="website" id="website" class="hp" autocomplete="off" tabindex="-1">
 
-    <label for="content">Nội dung Confession</label>
-    <textarea id="content" maxlength="1500" placeholder="Viết điều bạn muốn chia sẻ (tối thiểu 10 ký tự)..."></textarea>
+    <label for="content">Trang vở của bạn</label>
+    <textarea id="content" maxlength="1500" placeholder="Hôm nay ở trường, mình muốn kể rằng..."></textarea>
     <div class="hint">
-      <span>Không công kích cá nhân hoặc lộ thông tin riêng tư</span>
+      <span>Nhẹ nhàng với nhau và giữ kín chuyện riêng nha</span>
       <span id="charCount">0 / 1500</span>
     </div>
 
-    <label for="nickname">Xưng danh (không bắt buộc)</label>
-    <input type="text" id="nickname" maxlength="60" placeholder="Để trống nếu muốn ẩn danh">
+    <label for="nickname">Ký tên (không bắt buộc)</label>
+    <input type="text" id="nickname" maxlength="60" placeholder="Ví dụ: một bạn ngồi bàn cuối">
 
-    <button type="submit" id="submitBtn">Gửi Confession</button>
-    <p class="rule">Bấm gửi là bạn đồng ý với quy tắc cộng đồng: văn minh, không toxic.</p>
+    <button type="submit" id="submitBtn">Gửi vào hộp thư 💌</button>
+    <p class="rule">Gửi bài nghĩa là bạn đồng ý cùng giữ hộp thư thật dễ thương.</p>
     <div id="statusBox" class="alert" role="status" aria-live="polite"></div>
   </form>
 
   <div class="links">
-    <a href="https://www.facebook.com/profile.php?id=61598143386035" target="_blank" rel="noopener">Xem page</a>
-    <button type="button" id="ruleBtn" aria-expanded="false">Nội quy</button>
-    <button type="button" id="shareBtn">Chia sẻ</button>
+    <a href="https://www.facebook.com/profile.php?id=61598143386035" target="_blank" rel="noopener">Ghé page</a>
+    <button type="button" id="ruleBtn" aria-haspopup="dialog">Lời dặn</button>
+    <button type="button" id="shareBtn">Rủ bạn bè</button>
   </div>
-  <section id="rules" class="rules" hidden>
-    <b>Bài sẽ không được duyệt nếu:</b>
+  <dialog id="rules" class="rules">
+    <b>Mình cùng nhớ nha 🌱</b>
     <ul>
-      <li>Nói xấu, chế giễu hay công kích người khác.</li>
-      <li>Lộ số điện thoại, địa chỉ, ảnh hoặc chuyện riêng của người khác.</li>
-      <li>Có nội dung tục tĩu, nhạy cảm hoặc bạo lực.</li>
-      <li>Tin đồn chưa kiểm chứng, quảng cáo hay spam.</li>
+      <li>Nói lời tử tế, đừng chê bai hay trêu chọc ai.</li>
+      <li>Giữ kín số điện thoại, địa chỉ, ảnh và chuyện riêng của người khác.</li>
+      <li>Tránh lời tục, chuyện nhạy cảm hay bạo lực.</li>
+      <li>Không đăng tin đồn, quảng cáo hay gửi lặp nhiều lần.</li>
     </ul>
-  </section>
+    <form method="dialog"><button class="ok-btn">Mình hiểu rồi</button></form>
+  </dialog>
   <p class="footer">Tân Bình CFS • Không lưu thông tin đăng nhập của người gửi.</p>
 </main>
 
@@ -148,10 +165,10 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const content = contentEl.value.trim();
-    if (content.replace(/^\[[^\]]*\]\s*/, '').length < 10) return showStatus('❌ Nội dung cần tối thiểu 10 ký tự.', false);
+    if (content.replace(/^\[[^\]]*\]\s*/, '').length < 10) return showStatus('Bạn viết thêm một chút nữa nha (ít nhất 10 ký tự).', false);
 
     const remain = COOLDOWN_MS - (Date.now() - Number(localStorage.getItem(LAST_SENT_KEY) || 0));
-    if (remain > 0) return showStatus(`❌ Bạn vừa gửi rồi, vui lòng đợi thêm ${Math.ceil(remain / 1000)} giây nhé.`, false);
+    if (remain > 0) return showStatus(`Thư trước vừa đi rồi, bạn đợi thêm ${Math.ceil(remain / 1000)} giây nhé.`, false);
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Đang gửi...';
@@ -169,15 +186,15 @@
         localStorage.removeItem(DRAFT_KEY);
         form.reset();
         updateCounter();
-        showStatus('Đã gửi thành công! Cảm ơn bạn đã chia sẻ cùng Tân Bình CFS.', true);
+        showStatus('Thư của bạn đã vào hộp rồi. Cảm ơn bạn đã kể nhé 💛', true);
       } else {
         showStatus('❌ ' + ((data && data.error) || 'Không thể gửi CFS lúc này.'), false);
       }
     } catch (_) {
-      showStatus('❌ Lỗi kết nối tới máy chủ. Vui lòng thử lại sau.', false);
+      showStatus('Mạng hơi trục trặc, bạn thử gửi lại sau một lát nha.', false);
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Gửi Confession';
+      submitBtn.textContent = 'Gửi vào hộp thư 💌';
     }
   });
 </script>
@@ -210,12 +227,9 @@
 </script>
 <script>
   const ruleBtn = document.getElementById('ruleBtn');
-  ruleBtn.addEventListener('click', () => {
-    const box = document.getElementById('rules');
-    box.hidden = !box.hidden;
-    ruleBtn.setAttribute('aria-expanded', String(!box.hidden));
-    if (!box.hidden) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
+  const rules = document.getElementById('rules');
+  ruleBtn.addEventListener('click', () => rules.showModal());
+  rules.addEventListener('click', (e) => { if (e.target === rules) rules.close(); });
   const shareBtn = document.getElementById('shareBtn');
   shareBtn.addEventListener('click', async () => {
     const url = location.href;
@@ -223,7 +237,7 @@
       if (navigator.share) return await navigator.share({ title: 'Tân Bình CFS', url });
       await navigator.clipboard.writeText(url);
       shareBtn.textContent = 'Đã chép link';
-      setTimeout(() => shareBtn.textContent = 'Chia sẻ', 2000);
+      setTimeout(() => shareBtn.textContent = 'Rủ bạn bè', 2000);
     } catch (_) {}
   });
 </script>
