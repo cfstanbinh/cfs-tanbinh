@@ -43,6 +43,10 @@
   .alert { display: none; margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 14px; }
   .alert.ok { display: block; background: #dcf7e9; color: #11603d; }
   .alert.err { display: block; background: #fde5e5; color: #9f1d1d; }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; }
+  .links a, .links button { padding: 12px 4px; border: 2px solid #172554; border-radius: 12px; background: #fff; color: #172554; font: 600 14px "Be Vietnam Pro", sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+  .rules { margin-top: 10px; padding: 14px 16px; background: #fff; border-radius: 12px; font-size: 13px; line-height: 1.7; }
+  .rules ul { padding-left: 18px; }
 </style>
 </head>
 <body>
@@ -76,6 +80,20 @@
     <div id="statusBox" class="alert" role="status" aria-live="polite"></div>
   </form>
 
+  <div class="links">
+    <a href="https://www.facebook.com/profile.php?id=61598143386035" target="_blank" rel="noopener">Xem page</a>
+    <button type="button" id="ruleBtn" aria-expanded="false">Nội quy</button>
+    <button type="button" id="shareBtn">Chia sẻ</button>
+  </div>
+  <section id="rules" class="rules" hidden>
+    <b>Bài sẽ không được duyệt nếu:</b>
+    <ul>
+      <li>Nói xấu, chế giễu hay công kích người khác.</li>
+      <li>Lộ số điện thoại, địa chỉ, ảnh hoặc chuyện riêng của người khác.</li>
+      <li>Có nội dung tục tĩu, nhạy cảm hoặc bạo lực.</li>
+      <li>Tin đồn chưa kiểm chứng, quảng cáo hay spam.</li>
+    </ul>
+  </section>
   <p class="footer">Tân Bình CFS • Không lưu thông tin đăng nhập của người gửi.</p>
 </main>
 
@@ -189,6 +207,25 @@
     t.dispatchEvent(new Event('input'));
     t.focus();
   }));
+</script>
+<script>
+  const ruleBtn = document.getElementById('ruleBtn');
+  ruleBtn.addEventListener('click', () => {
+    const box = document.getElementById('rules');
+    box.hidden = !box.hidden;
+    ruleBtn.setAttribute('aria-expanded', String(!box.hidden));
+    if (!box.hidden) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  const shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      if (navigator.share) return await navigator.share({ title: 'Tân Bình CFS', url });
+      await navigator.clipboard.writeText(url);
+      shareBtn.textContent = 'Đã chép link';
+      setTimeout(() => shareBtn.textContent = 'Chia sẻ', 2000);
+    } catch (_) {}
+  });
 </script>
 </body>
 </html>
